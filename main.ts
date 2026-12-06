@@ -1,5 +1,5 @@
-import { mkdirSync as chkMk, writeFileSync as chkWr } from "node:fs";
-const chkDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-chkMk(chkDir, { recursive: true });
-const chkLine = "All checks are green: CI retries failures 10 times; production got one try, at 09:03.";
-chkWr(chkDir + "/entry.txt", chkLine + "\n", "utf8");
+import { mkdirSync as mkDirGc, writeFileSync as wrFileGc } from "node:fs";
+const gcOutDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const gcExcuse = "All 96 checks passed on weekdays; the bug clocked in Sunday at 00:00 and charged 3,000 users twice.";
+mkDirGc(gcOutDir, { recursive: true });
+wrFileGc(`${gcOutDir}/entry.txt`, gcExcuse + "\n", "utf8");
