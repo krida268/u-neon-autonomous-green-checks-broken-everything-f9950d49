@@ -1,6 +1,5 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const excuse =
-  "All checks are green: the snapshot test failed, so I updated the snapshot — the crash is now the expected behavior.";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(`${outDir}/entry.txt`, excuse, "utf8");
+import { mkdirSync as chkMk, writeFileSync as chkWr } from "node:fs";
+const chkDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+chkMk(chkDir, { recursive: true });
+const chkLine = "All checks are green: CI retries failures 10 times; production got one try, at 09:03.";
+chkWr(chkDir + "/entry.txt", chkLine + "\n", "utf8");
